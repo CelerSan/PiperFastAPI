@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+piper-tts
+httpx
+python-multipart
