@@ -1,0 +1,14 @@
+services:
+  piper-fastapi:
+    build: .
+    container_name: piper-fastapi
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./voices:/app/voices:ro   # tes modèles .onnx restent sur le host
+    environment:
+      - PIPER_VOICE_PATH=/app/voices/
+      - MAX_SYNTH_WORKERS=2
+      - SUPPRESS_AUDIO_LOGS=true
+      - ALLOWED_ORIGINS=*
+    restart: unless-stopped
